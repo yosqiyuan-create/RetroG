@@ -1,0 +1,94 @@
+レトロG v1.0.0  by Urushihara
+==============================
+
+■ 入れ方
+1. RetroG-v1.0.0.apk をタブレットに入れて開きます。
+2. 「提供元不明のアプリ」の許可を聞かれたら、許可します。
+3. レトロGを開き、「ゲームのフォルダを選ぶ」を押して、ゲームが入っているフォルダを選びます。
+   タブレット本体とmicroSDカードの両方を使う時は、「フォルダ」ボタンから、もう1つ追加します。
+   ※ Androidの決まりで、microSDカードの一番上と「Download」フォルダそのものは選べません。
+     「Games」などのフォルダを1つ作り、その中にゲームを入れて選んでください。
+
+■ 対応しているゲームのファイル
+ファミコン                nes unf unif fds
+スーパーファミコン        sfc smc fig swc
+ゲームボーイ              gb dmg
+ゲームボーイカラー        gbc cgb
+ゲームボーイアドバンス    gba agb
+ニンテンドー64            n64 z64 v64
+ニンテンドーDS            nds
+メガドライブ              md gen smd bin
+マスターシステム          sms
+ゲームギア                gg
+PCエンジン                pce（CD-ROM2のゲームには対応していません）
+プレイステーション1       cue+bin bin iso chd pbp
+PSP                       iso cso pbp
+アーケード                zip（FinalBurn Neo または MAME 2003-Plus 用）
+ネオジオ                  zip
+
+アーケードとネオジオ以外のゲームは、zipに入れたままでも読めます。
+アーケードのzipは、中身が合う方のエミュレータをアプリが自動で選びます。
+zipの名前は変えないでください（例: mslug.zip）。名前でゲームを見分けています。
+
+■ BIOS
+ゲームとBIOSは入っていません。ご自分で用意して、ゲームと同じフォルダに入れてください。
+・ネオジオ                    neogeo.zip（必ず要ります）
+・一部のアーケード            pgm.zip など（無い時は、画面に名前が出ます）
+・ファミコン ディスクシステム disksys.rom（fdsのゲームに必ず要ります）
+・プレイステーション1         scph5500.bin など（無くても動きますが、あると動くゲームが増えます）
+
+■ コントローラー
+ボタンは、実機と同じ「位置」で動きます。
+Backbone Proの下のボタン（A）は、ファミコンやスーパーファミコンのBの位置、
+右のボタン（B）は、Aの位置です。プレイステーション1とPSPでは、下が×、右が○です。
+・メニュー           セレクトとスタートを同時に押す、または画面右上の「メニュー」
+・アーケード、ネオジオ セレクトでコイン、スタートで開始
+・ニンテンドー64     ZLがZ、右スティックがCボタン
+・PSP                十字キーと左スティックは、実機と同じく別々の操作です
+・ゲーム一覧         LとRで1画面ずつ送る
+
+■ セーブデータ
+途中保存はゲームごとに1つです。ゲーム自体のセーブデータも自動で残ります。
+セーブの名前はゲームのファイル名で決まるので、ファイル名を変えると続きから遊べません。
+複数枚組のゲームは「(Disc 1)」「(Disc 2)」のように名前を付けると、同じメモリーカードを使います。
+ディスクを替える時は、ゲームの中でセーブして一覧へ戻り、次のディスクを開いてください。
+アプリをアンインストールする時は、「アプリのデータを保持」を選ばないとセーブデータが消えます。
+
+■ 更新
+「更新」ボタンは、GitHubの yosqiyuan-create/RetroG の Releases を見に行きます。
+新しい版を出す時は、Releasesに「v1.0.1」のようなタグを付けて、
+APK、またはAPKを入れたZIPを添付してください。
+必ず同じ署名キー（RetroG-key.zip）で作ってください。別のキーでは上書き出来ません。
+
+■ 使っている部品とライセンス
+レトロGは、無料で公開されている次の部品を使っています。
+変更した部品は LibretroDroid だけです。
+レトロGのソースコード（変更した LibretroDroid を含む）は RetroG-source.zip です。
+
+LibretroDroid          GPL-3.0            https://github.com/Swordfish90/LibretroDroid
+LemuroidCores（コアの配布元）               https://github.com/Swordfish90/LemuroidCores
+Oboe                   Apache-2.0         https://github.com/google/oboe
+libretro-common        MIT                https://github.com/libretro/libretro-common
+AndroidX / Kotlin / kotlinx.coroutines
+                       Apache-2.0         https://github.com/androidx/androidx
+                                          https://github.com/JetBrains/kotlin
+                                          https://github.com/Kotlin/kotlinx.coroutines
+
+FCEUmm                 GPL-2.0            https://github.com/libretro/libretro-fceumm
+Snes9x                 非商用ライセンス   https://github.com/snes9xgit/snes9x
+Gambatte               GPL-2.0            https://github.com/libretro/gambatte-libretro
+mGBA                   MPL-2.0            https://github.com/mgba-emu/mgba
+Mupen64Plus-Next       GPL-2.0            https://github.com/libretro/mupen64plus-libretro-nx
+melonDS DS             GPL-3.0            https://github.com/JesseTG/melonds-ds
+Genesis Plus GX        非商用ライセンス   https://github.com/libretro/Genesis-Plus-GX
+Beetle PCE Fast        GPL-2.0            https://github.com/libretro/beetle-pce-fast-libretro
+PCSX ReARMed           GPL-2.0            https://github.com/libretro/pcsx_rearmed
+PPSSPP                 GPL-2.0以降        https://github.com/hrydgard/ppsspp
+FinalBurn Neo          非商用ライセンス   https://github.com/finalburnneo/FBNeo
+MAME 2003-Plus         MAME（非商用）     https://github.com/libretro/mame2003-plus-libretro
+
+アーケードのゲーム名とファイルの表は、FinalBurn Neo と MAME 2003-Plus が
+公開しているDATファイルから作りました。
+
+Snes9x、Genesis Plus GX、FinalBurn Neo、MAME 2003-Plus は、
+商売に使う事を禁じています。レトロGを売ったり、広告を付けたりしないでください。
