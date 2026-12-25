@@ -1,8 +1,8 @@
-レトロG v1.0.2  by Urushihara
+レトロG v1.0.3  by Urushihara
 ==============================
 
 ■ 入れ方
-1. RetroG-v1.0.2.apk をタブレットに入れて開きます。
+1. RetroG-v1.0.3.apk をタブレットに入れて開きます。
 2. 「提供元不明のアプリ」の許可を聞かれたら、許可します。
 3. レトロGを開き、「ゲームのフォルダを選ぶ」を押して、ゲームが入っているフォルダを選びます。
    タブレット本体とmicroSDカードの両方を使う時は、「フォルダ」ボタンから、もう1つ追加します。
@@ -21,16 +21,25 @@
 ニンテンドー64            n64 z64 v64
 ニンテンドーDS            nds
 メガドライブ              md gen smd bin
+メガCD（セガCD）          iso cue+bin chd bin img
 マスターシステム          sms
 ゲームギア                gg
-PCエンジン                pce（CD-ROM2のゲームには対応していません）
-プレイステーション1       cue+bin bin iso chd pbp
-PSP                       iso cso pbp
+PCエンジン                pce
+PCエンジンCD              iso cue+bin chd bin img
+プレイステーション1       iso cue+bin chd pbp bin img
+PSP                       iso cso chd pbp
 アーケード                zip（FinalBurn Neo または MAME 2003-Plus 用）
 ネオジオ                  zip
 
+ディスクのゲームは、ファイルの中身を見て、どのゲーム機の物かをアプリが自動で見分けます。
+見分ける目印が無いファイルは、「メガCD」「PCエンジンCD」「PS1」「PSP」のような名前のフォルダに入れてください。
+cueとbinの組は、同じフォルダに置いてください。一覧には1本だけ出ます。
+isoだけのPCエンジンCDとメガCDのゲームは、音楽が別のファイルになっているため、音楽が鳴らない事があります。
+音楽まで入った cue+bin か chd をお勧めします。
+セガサターン、ドリームキャスト、プレイステーション2、ネオジオCDには対応していません。
+
 どのゲーム機も、zipに入れたまま一覧に出て、そのまま遊べます。解凍は要りません。
-PSPなど大きいゲームのzipは、始まるまで少し待ち、その間だけ空き容量を使います。
+PSPなどディスクのゲームのzipは、始まるまで少し待ち、その間だけ空き容量を使います。
 7zとrar、パスワード付きのzipには対応していません。
 1つのzipに何本も入っている時は、1本ずつ一覧に出ます。
 アーケードのzipは、中身が合う方のエミュレータをアプリが自動で選びます。
@@ -42,6 +51,9 @@ BIOSのzip（neogeo.zip など）と、元になるゲームのzipの名前は�
 ・ネオジオ                    neogeo.zip（必ず要ります）
 ・一部のアーケード            pgm.zip など（無い時は、画面に名前が出ます）
 ・ファミコン ディスクシステム disksys.rom（fdsのゲームに必ず要ります）
+・メガCD                      bios_CD_J.bin（日本版のゲームに必ず要ります。
+                              アメリカ版は bios_CD_U.bin、ヨーロッパ版は bios_CD_E.bin）
+・PCエンジンCD                syscard3.pce（必ず要ります）
 ・プレイステーション1         scph5500.bin など（無くても動きますが、あると動くゲームが増えます）
 
 ■ コントローラー
@@ -62,13 +74,15 @@ Backbone Proの下のボタン（A）は、ファミコンやスーパーファ�
 ■ セーブデータ
 途中保存はゲームごとに1つです。ゲーム自体のセーブデータも自動で残ります。
 セーブの名前はゲームのファイル名（zipの時はzipの名前）で決まるので、ファイル名を変えると続きから遊べません。
+PSPとプレイステーション1の「EBOOT.PBP」は、どれも同じ名前なので、入っているフォルダの名前で覚えます。
+メガCDのゲーム自体のセーブは、途中保存をした時、ほかのアプリへ移った時、一覧へ戻った時に書き込みます。
 複数枚組のゲームは「(Disc 1)」「(Disc 2)」のように名前を付けると、同じメモリーカードを使います。
 ディスクを替える時は、ゲームの中でセーブして一覧へ戻り、次のディスクを開いてください。
 アプリをアンインストールする時は、「アプリのデータを保持」を選ばないとセーブデータが消えます。
 
 ■ 更新
 「更新」ボタンは、GitHubの yosqiyuan-create/RetroG の Releases を見に行きます。
-新しい版を出す時は、Releasesに「v1.0.3」のようなタグを付けて、
+新しい版を出す時は、Releasesに「v1.0.4」のようなタグを付けて、
 APK、またはAPKを入れたZIPを添付してください。
 必ず同じ署名キー（RetroG-key.zip）で作ってください。別のキーでは上書き出来ません。
 
@@ -85,6 +99,8 @@ APK、またはAPKを入れたZIPを添付してください。
 
 LibretroDroid          GPL-3.0            https://github.com/Swordfish90/LibretroDroid
 LemuroidCores（コアの配布元）               https://github.com/Swordfish90/LemuroidCores
+libchdr                BSD-3-Clause       https://github.com/rtissera/libchdr
+（中で使う LZMA SDK はパブリックドメイン、miniz は MIT、zstd は BSD-3-Clause、dr_flac は MIT-0）
 Oboe                   Apache-2.0         https://github.com/google/oboe
 libretro-common        MIT                https://github.com/libretro/libretro-common
 AndroidX / Kotlin / kotlinx.coroutines
