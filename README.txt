@@ -1,8 +1,8 @@
-レトロG v1.0.5  by Urushihara
+レトロG v1.0.6  by Urushihara
 ==============================
 
 ■ 入れ方
-1. RetroG-v1.0.5.apk をタブレットに入れて開きます。
+1. RetroG-v1.0.6.apk をタブレットに入れて開きます。
 2. 「提供元不明のアプリ」の許可を聞かれたら、許可します。
 3. レトロGを開き、「ゲームのフォルダを選ぶ」を押して、ゲームが入っているフォルダを選びます。
    タブレット本体とmicroSDカードの両方を使う時は、「フォルダ」ボタンから、もう1つ追加します。
@@ -91,6 +91,17 @@ Backbone Proの下のボタン（A）は、ファミコンやスーパーファ�
 下の画面は、指やタッチペンでそのまま触れます。
 十字キーやA、Bなどのボタンを使うゲームでは、コントローラーをつないでください。
 
+■ 立体音響
+AirPods、AirPods Maxなどのイヤホンやヘッドホンで聞くと、ゲームの音が立体になります。
+音がその場で作り替えられ、左右の広がり、奥行き、後ろからの響きが付きます。初めはオンです。
+・切り替え   ゲーム中の「メニュー」の「立体音響：オン」を押すと、オフになります。設定は次も残ります。
+・タブレットのスピーカーで聞く時は、オンのままでも元の音で出ます。
+・Bluetoothのスピーカーは、イヤホンと見分けられない物があります。その時はオフにしてください。
+・ゲームの音は左右2つに混ざった後の音なので、敵の足音だけを後ろに置くような事は出来ません。
+  後ろからは、部屋の響きと、左右で違う音が聞こえます。
+・頭の向きに合わせて音が動く機能（ヘッドトラッキング）はありません。
+・立体音響で増える音の遅れは、約0.001秒です。Bluetoothのイヤホンそのものの遅れは、オンでもオフでも同じだけあります。
+
 ■ セーブデータ
 途中保存はゲームごとに1つです。ゲーム自体のセーブデータも自動で残ります。
 セーブの名前はゲームのファイル名（zipや7zの時はその名前）で決まるので、ファイル名を変えると続きから遊べません。
@@ -102,7 +113,7 @@ PSPとプレイステーション1の「EBOOT.PBP」は、どれも同じ名前�
 
 ■ 更新
 「更新」ボタンは、GitHubの yosqiyuan-create/RetroG の Releases を見に行きます。
-新しい版を出す時は、Releasesに「v1.0.6」のようなタグを付けて、
+新しい版を出す時は、Releasesに「v1.0.7」のようなタグを付けて、
 APK、またはAPKを入れたZIPを添付してください。
 必ず同じ署名キー（RetroG-key.zip）で作ってください。別のキーでは上書き出来ません。
 
@@ -114,6 +125,7 @@ APK、またはAPKを入れたZIPを添付してください。
 
 ■ 使っている部品とライセンス
 レトロGは、無料で公開されている次の部品を使っています。
+立体音響の計算はレトロGの物で、音の測定値に下の SADIE を使っています。
 変更した部品は、LibretroDroid と LZMA SDK（途中までの解凍を足した）です。
 レトロGのソースコード（変更した LibretroDroid を含む）は RetroG-source.zip です。
 
@@ -122,6 +134,8 @@ LibretroDroid          GPL-3.0            https://github.com/Swordfish90/Libretr
 LemuroidCores（コアの配布元）               https://github.com/Swordfish90/LemuroidCores
 libchdr                BSD-3-Clause       https://github.com/rtissera/libchdr
 （中で使う LZMA SDK はパブリックドメイン、miniz は MIT、zstd は BSD-3-Clause、dr_flac は MIT-0）
+SADIE HRTF database（耳に届く音の測定値、University of York）
+                       Apache-2.0         https://github.com/resonance-audio/resonance-audio
 Oboe                   Apache-2.0         https://github.com/google/oboe
 libretro-common        MIT                https://github.com/libretro/libretro-common
 AndroidX / Kotlin / kotlinx.coroutines
