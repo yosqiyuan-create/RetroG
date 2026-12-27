@@ -1,8 +1,8 @@
-レトロG v1.0.7  by Urushihara
+レトロG v1.0.8  by Urushihara
 ==============================
 
 ■ 入れ方
-1. RetroG-v1.0.7.apk をタブレットに入れて開きます。
+1. RetroG-v1.0.8.apk をタブレットに入れて開きます。
 2. 「提供元不明のアプリ」の許可を聞かれたら、許可します。
 3. レトロGを開き、「ゲームのフォルダを選ぶ」を押して、ゲームが入っているフォルダを選びます。
    タブレット本体とmicroSDカードの両方を使う時は、「フォルダ」ボタンから、もう1つ追加します。
@@ -55,6 +55,17 @@ BIOSのzip（neogeo.zip など）と、元になるゲームのzipの名前は�
 ・右上の「ゲーム名で探す」で、全部の機種から探せます。
 ・ゲームを押すと、そのゲームが始まります。
 cueとbinの組は1本、1つのzipや7zに何本も入っている時は、中の本数で数えます。BIOSは数えません。
+
+■ 日本語タイトル
+一覧の名前は、ファイルの名前ではなく、日本で売られた時の日本語のタイトルで出ます。
+海外版のファイルも、同じゲームの日本版のタイトルになります。
+タイトルが分からない物は、ファイルの名前のまま出ます。
+・自分で直す   ゲームを長押しして「タイトルを直す」（コントローラーでは、ゲームを選んでXかY）
+・元に戻す     同じ所の「元に戻す」
+直したタイトルは覚えます。ファイルの名前とセーブデータは変わりません。検索は、ファイルの名前でも出来ます。
+DSとPSPは、ゲームの中に入っている日本語のタイトルを使います。
+プレイステーション1で、アプリの中の表に無いゲームがある時は、初めの一度だけ、
+公開されているタイトルの表（約5MB）をインターネットから受け取ります。
 
 ■ パッケージの絵
 ゲーム名の横に、パッケージの絵が出ます。見えているゲームから順に、裏で自動で探します。
@@ -121,7 +132,7 @@ PSPとプレイステーション1の「EBOOT.PBP」は、どれも同じ名前�
 
 ■ 更新
 「更新」ボタンは、GitHubの yosqiyuan-create/RetroG の Releases を見に行きます。
-新しい版を出す時は、Releasesに「v1.0.8」のようなタグを付けて、
+新しい版を出す時は、Releasesに「v1.0.9」のようなタグを付けて、
 APK、またはAPKを入れたZIPを添付してください。
 必ず同じ署名キー（RetroG-key.zip）で作ってください。別のキーでは上書き出来ません。
 
@@ -173,7 +184,39 @@ MAME 2003-Plus         MAME（非商用）     https://github.com/libretro/mame2
                                           https://github.com/libretro/libretro-database
 libretro-database は CC BY-SA 4.0 です。名前、CRC、製品番号だけを抜き出して並べ直しました。
 作った表（RetroG-source.zip の app/src/main/assets/art）も CC BY-SA 4.0 です。
+日本語タイトルの表（app/src/main/assets/title）は、次の資料から作りました。形をそろえ、ゲームごとにまとめ直しています。
+MAME software lists（CC0-1.0）        https://github.com/mamedev/mame
+GameDataBase by PigSaint（CC BY 4.0）  https://github.com/PigSaint/GameDataBase
+BridgeM1（MIT、Copyright (c) 2026 Fujix）https://github.com/Fujix1/BridgeM1
+libretro-database（CC BY-SA 4.0）      https://github.com/libretro/libretro-database
+この表も CC BY-SA 4.0 です。
+プレイステーション1の足りない分は、DuckStation の表を端末で直接受け取って使います。アプリには入っていません。
+                                          https://github.com/stenzek/duckstation
+
 パッケージの絵の権利は、それぞれの会社にあります。
 
 Snes9x、Genesis Plus GX、FinalBurn Neo、MAME 2003-Plus は、
 商売に使う事を禁じています。レトロGを売ったり、広告を付けたりしないでください。
+
+■ BridgeM1 のライセンス
+MIT License
+
+Copyright (c) 2026 Fujix
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
